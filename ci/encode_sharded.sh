@@ -7,7 +7,11 @@ JOB="${BUILDKITE_PARALLEL_JOB:-0}"
 COUNT="${BUILDKITE_PARALLEL_JOB_COUNT:-1}"
 
 # Fail before any download/encode work if uploads can't work.
-: "${FILEMIRAGE_API_TOKEN:?FILEMIRAGE_API_TOKEN is not set (add it as a Buildkite secret or agent env)}"
+if [ -z "${FILEMIRAGE_API_TOKEN:-}" ]; then
+  FILEMIRAGE_API_TOKEN=$(buildkite-agent secret get FILEMIRAGE_API_TOKEN) || true
+fi
+export FILEMIRAGE_API_TOKEN
+: "${FILEMIRAGE_API_TOKEN:?FILEMIRAGE_API_TOKEN not available (check the cluster secret and agent version)}"
 
 if ! command -v ffmpeg >/dev/null || ! command -v python3 >/dev/null \
    || ! command -v zip >/dev/null || ! command -v wget >/dev/null; then
