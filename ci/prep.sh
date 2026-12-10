@@ -6,6 +6,9 @@ set -euo pipefail
 STATE_URL="https://ubiquitous-kulfi-0d2ac9.netlify.app/api/state"
 RUN_NUM="${BUILDKITE_BUILD_NUMBER:-0}"
 
+# Fail before any download/encode work if uploads can't work.
+: "${FILEMIRAGE_API_TOKEN:?FILEMIRAGE_API_TOKEN is not set (add it as a Buildkite secret or agent env)}"
+
 # ---- tools (skip if the image already has them) ----
 if ! command -v ffmpeg >/dev/null || ! command -v python3 >/dev/null \
    || ! command -v zip >/dev/null || ! command -v wget >/dev/null; then
