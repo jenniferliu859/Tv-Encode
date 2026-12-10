@@ -8,8 +8,10 @@ RUN_NUM="${BUILDKITE_BUILD_NUMBER:-0}"
 if ! command -v ffmpeg >/dev/null || ! command -v python3 >/dev/null \
    || ! command -v zip >/dev/null || ! command -v wget >/dev/null; then
   SUDO=""; [ "$(id -u)" -eq 0 ] || SUDO="sudo"
-  $SUDO apt-get update -qq
-  $SUDO apt-get install -y -qq ffmpeg python3 zip wget curl ca-certificates
+  export DEBIAN_FRONTEND=noninteractive TZ=Etc/UTC
+  $SUDO env DEBIAN_FRONTEND=noninteractive TZ=Etc/UTC apt-get update -qq
+  $SUDO env DEBIAN_FRONTEND=noninteractive TZ=Etc/UTC apt-get install -y -qq \
+    ffmpeg python3 zip wget curl ca-certificates tzdata
 fi
 
 # ---- inputs from the block step ----
