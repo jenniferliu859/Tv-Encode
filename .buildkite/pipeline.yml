@@ -38,4 +38,6 @@ steps:
           propagate-environment: true
           environment:
             - FILEMIRAGE_API_TOKEN
+            - DEBIAN_FRONTEND=noninteractive
+            - TZ=Etc/UTC
     command: bash ci/encode.sh
