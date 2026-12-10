@@ -1,0 +1,41 @@
+steps:
+  - block: ":gear: Encode settings"
+    key: settings
+    fields:
+      - select: "Run CRF test first?"
+        key: run_test
+        default: "true"
+        options:
+          - { label: "Yes", value: "true" }
+          - { label: "No", value: "false" }
+      - text: "CRFs to compare in the test"
+        key: test_crfs
+        default: "23,24,25,26"
+      - select: "Ignore a CRF already on the page at start?"
+        key: fresh_only
+        default: "false"
+        options:
+          - { label: "No (a CRF already set skips the test)", value: "false" }
+          - { label: "Yes", value: "true" }
+      - text: "Default CRF (used if nothing shows up before timeout)"
+        key: default_crf
+        default: "23"
+      - text: "Minutes to wait for a CRF on the page"
+        key: poll_minutes
+        default: "180"
+
+  - label: ":film_projector: Download, test, encode, upload"
+    depends_on: settings
+    timeout_in_minutes: 360
+    # secrets:
+    #   - FILEMIRAGE_API_TOKEN   # if you use Buildkite secrets; otherwise set it in the agent env
+    plugins:
+      - docker#v5.11.0:
+          image: "ubuntu:24.04"
+          entrypoint: ""
+          shell: ["/bin/bash", "-e", "-c"]
+          mount-buildkite-agent: true
+          propagate-environment: true
+          environment:
+            - FILEMIRAGE_API_TOKEN
+    command: bash ci/encode.sh
